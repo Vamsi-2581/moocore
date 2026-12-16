@@ -1,0 +1,72 @@
+url: https://multi-objective.github.io/moocore/r
+
+repo:
+  url:
+    home: https://github.com/multi-objective/moocore/
+    source: https://github.com/multi-objective/moocore/blob/HEAD/r/
+    issue: https://github.com/multi-objective/moocore/issues/
+
+template:
+  bootstrap: 5
+  light-switch: true
+  bslib:
+    primary: "#0054AD"
+    border-radius: 0.5rem
+    btn-border-radius: 0.25rem
+    danger: "#A6081A"
+  # This is needed until https://github.com/r-lib/pkgdown/issues/2704 is fixed.
+  includes:
+    in_header: |
+      <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous">
+      <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous"></script>
+      <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" integrity="sha384-43gviWU0YVjaDtb/GhzOouOXtZMP/7XUzwPTstBeZFe/+rCMvRwr4yROQP43s0Xk" crossorigin="anonymous" onload="renderMathInElement(document.body);"></script>
+
+
+development:
+  mode: unreleased
+  version_tooltip: "Development version"
+
+navbar:
+  structure:
+    left: [intro, reference, benchmarks, articles, tutorials, news, contribute]
+    right: [search, cran, github, lightswitch]
+  components:
+    benchmarks:
+      text: "Benchmarks"
+      href: articles/benchmarks.html
+    cran:
+      icon: fab fa-r-project
+      href: https://cloud.r-project.org/package=moocore
+      aria-label: View on CRAN
+    contribute:
+      text: Contribute
+      href: https://multi-objective.github.io/moocore/python/contribute/
+
+articles:
+  - title: Articles
+    navbar: ~
+    contents:
+      - articles/generate
+      - articles/metrics
+      - articles/hv_approx
+      - articles/eaf
+      - articles/benchmarks
+
+reference:
+  - title: Pareto dominance
+    contents: has_concept("dominance")
+  - title: Multi-objective performance assessment metrics
+    contents: has_concept("metrics")
+  - title: Computing the Empirical Attainment Function
+    contents: has_concept("eaf")
+  - title: Read / Write / Transform / Generate datasets
+    contents:
+      - read_datasets
+      - write_datasets
+      - normalise
+      - rbind_datasets
+      - transform_maximise
+      - as_double_matrix
+      - generate_ndset
+  - title: Datasets
+    contents: has_keyword("datasets")

@@ -1,0 +1,223 @@
+[build-system]
+build-backend = "setuptools.build_meta"
+requires = [ "cffi>=1.17.1", "setuptools>=77.0.3" ]
+
+[project]
+name = "moocore"
+version = "0.4.0.dev0"
+description = "Core Algorithms for Multi-Objective Optimization"
+readme = "README.md"
+keywords = [
+  "math",
+  "Mathematics",
+  "Multi-criteria Decision-Making",
+  "operations research",
+  "Optimization",
+]
+license = "LGPL-2.1-or-later"
+license-files = [ "COPYRIGHTS" ]
+authors = [
+  { name = "Manuel López-Ibáñez", email = "manuel.lopez-ibanez@manchester.ac.uk" },
+  { name = "Fergus Rooney", email = "fergus.rooney@outlook.com" },
+  { name = "Lennart Schäpermeier", email = "lennart.schaepermeier@uni-muenster.de" },
+]
+requires-python = ">=3.10"
+classifiers = [
+  "Intended Audience :: Science/Research",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3 :: Only",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3.14",
+  "Programming Language :: Python :: 3.15",
+]
+dependencies = [
+  "cffi>=1.17.1",
+  "numpy>=2.1",
+  "platformdirs",
+]
+[project.optional-dependencies]
+benchmarks = [
+  "botorch",
+  "desdeo",
+  "fast-pareto",
+  "jmetalpy>=1.9; python_version>='3.11'",
+  "matplotlib",
+  "moarchiving>=1.1",
+  "nevergrad",
+  "numba",
+  "numpy",
+  "optuna",
+  "pandas>=2",
+  "paretoset",
+  "patatune",
+  "py-cpuinfo",
+  "pygmo>=2.20; python_version>='3.11'",
+  "pymoo>=0.6.1.6",
+]
+coverage = [
+  "coverage[toml]",
+  "gcovr",
+]
+dev = [ "pre-commit>=3.3.2", "ruff>=0.11.2", "tox>=4.6.2" ]
+docs = [
+  "ipykernel",
+  "ipywidgets",
+  "jupyter",
+  "jupyterlab",
+  "kaleido",
+  "pandas>=2",
+  "plotly",
+  "pydata-sphinx-theme>=0.16",
+  "seaborn",
+  "sphinx>=9; python_version>='3.12'",
+  "sphinx-autodoc-typehints",
+  "sphinx-copybutton",
+  "sphinx-design",
+  "sphinx-gallery>=0.19",
+  "sphinxcontrib-bibtex",
+]
+test = [
+  "pandas>=2",
+  "pytest>7",
+]
+[project.urls]
+Documentation = "https://multi-objective.github.io/moocore/python/"
+Homepage = "https://multi-objective.github.io/moocore/python/"
+Source = "https://github.com/multi-objective/moocore/"
+Tracker = "https://github.com/multi-objective/moocore/issues"
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+zip-safe = false
+[tool.setuptools.package-data]
+"*" = [ "*.c", "*.h" ]
+"moocore.data" = [ "*.10", "*.csv", "*.dat", "*.txt", "*.xz" ]
+
+[tool.distutils.bdist_wheel]
+py_limited_api = "cp310"
+
+[tool.cibuildwheel]
+skip = [
+  "*_ppc64le",
+  "*_s390x",
+  "*_i686",          # Skip 32-bit builds
+  "cp31*t-*",        # Skip free-threaded builds
+  "cp310-win_arm64", # Numpy wheels not available for Python 3.10 on Windows-arm
+]
+build-verbosity = 2
+test-command = [
+  "pytest --doctest-modules --doctest-continue-on-failure {package}/tests {package}/src/moocore/_moocore.py",
+]
+# Will cause the wheel to be installed with these optional-dependencies
+test-extras = [ "test" ]
+[tool.cibuildwheel.linux]
+archs = [ "native" ]
+# Use abi3audit to catch issues with Limited API wheels
+before-build = "pip install abi3audit"
+repair-wheel-command = [
+  "auditwheel repair -w {dest_dir} {wheel}",
+  "abi3audit --verbose --strict --report {wheel}",
+]
+manylinux-x86_64-image = "manylinux_2_28"
+manylinux-aarch64-image = "manylinux_2_28"
+musllinux-x86_64-image = "musllinux_1_2"
+musllinux-aarch64-image = "musllinux_1_2"
+[tool.cibuildwheel.macos]
+archs = [ "auto" ]
+before-build = "pip install abi3audit"
+repair-wheel-command = [
+  "delocate-wheel --require-archs {delocate_archs} -w {dest_dir} -v {wheel}",
+  "abi3audit --verbose --strict --report {wheel}",
+]
+[tool.cibuildwheel.windows]
+archs = [ "native" ]
+# Use delvewheel on windows
+before-build = "pip install delvewheel abi3audit"
+repair-wheel-command = [
+  "delvewheel repair -w {dest_dir} {wheel}",
+  "abi3audit --verbose --strict --report {wheel}",
+]
+
+[tool.ruff]
+line-length = 80
+[tool.ruff.format]
+docstring-code-line-length = 80
+docstring-code-format = true
+[tool.ruff.lint]
+extend-select = [
+  "D",    # pydocstyle
+  "D402", # no-signature
+  "D415", # ends-in-punctuation
+  "D417", # undocumented-param
+  "N",
+  "PD",
+  "PERF",
+  "RUF",
+  "UP",
+]
+ignore = [
+  "D203", # one-blank-line-before-class
+  "D213", # multi-line-summary-second-line
+]
+extend-per-file-ignores."*benchmarks*/*.py" = [
+  "B023", # https://github.com/astral-sh/ruff/issues/29798
+  "D",
+  "N806", # non-lowercase-variable-in-function
+  "N813",
+]
+extend-per-file-ignores."*examples*/*.py" = [
+  "B018", # Found useless expression. Either assign it to a variable or remove it
+  "D205", # 1 blank line required between summary line and description
+  "D400", # First line should end with a period
+  "D415", # First line should end with a period, question mark, or exclamation point
+  "E402", # Module level import not at top of file
+]
+extend-per-file-ignores."*tests*/*.py" = [
+  "N806", # non-lowercase-variable-in-function
+]
+pycodestyle.max-doc-length = 80
+pycodestyle.max-line-length = 80
+pydocstyle.convention = "numpy"
+
+[tool.pyproject-fmt]
+# Table format: "short" collapses sub-tables to dotted keys, "long" expands to [table.subtable] headers
+table_format = "long"
+# List of tables to force expand regardless of table_format setting
+expand_tables = [ "project.optional-dependencies", "project.urls" ]
+# List of tables to force collapse regardless of table_format or expand_tables settings
+collapse_tables = [ "project.authors" ]
+
+[tool.ty.src]
+include = [ "src" ]
+[tool.ty.rules]
+invalid-assignment = "ignore"
+
+[tool.pytest.ini_options]
+addopts = [ "--import-mode=importlib", "--durations=5", "--durations-min=1.0" ]
+doctest_optionflags = "NUMBER"
+faulthandler_timeout = 10
+
+[tool.coverage.run]
+branch = true
+[tool.coverage.report]
+# Same as tool.gcovr.exclude-lines-by-pattern.
+exclude_also = [
+  "^.*(?:#|//)\\s+nocov",
+  "^.*(?:GCOVR?|LCOV)_EXCL_LINE",
+  "^.*\\b(?:ASSUME|(?:DEBUG1|DEBUG2|DEBUG3)(?:_PRINT)?)\\s?\\(",
+  "^.*\\bunreachable\\s?\\(\\)",
+]
+
+[tool.gcovr]
+# The regex must match the start of the line.
+exclude-lines-by-pattern = [
+  "^.*(?:#|//)\\s+nocov",
+  "^.*\\b(?:ASSUME|(?:DEBUG1|DEBUG2|DEBUG3)(?:_PRINT)?)\\s?\\(",
+  "^.*\\bunreachable\\s?\\(\\)",
+  "^.*(?:GCOVR?|LCOV)_EXCL_LINE",
+]
+# Hit counts only matter as hit/no-hit; hot loops legitimately exceed 2**32.
+gcov-suspicious-hits-threshold = 0
