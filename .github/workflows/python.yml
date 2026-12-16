@@ -295,34 +295,6 @@ jobs:
           name: moocore-wheels-${{ matrix.os }}-${{ strategy.job-index }}
           path: wheelhouse/*.whl
 
-  upload_pypi:
-    name: Publish Python 🐍 distribution 📦 to PyPI
-    needs: [wheels, build-doc]
-    runs-on: ubuntu-latest
-    environment:
-      name: pypi
-      url: https://pypi.org/p/moocore
-    permissions:
-      id-token: write
-    if: ${{ github.event_name == 'release' && github.event.action == 'published' && startsWith(github.ref, 'refs/tags/v') }}
-    # or, alternatively, upload to PyPI on every tag starting with 'v' (remove on: release above to use this)
-    # if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
-    steps:
-      - uses: actions/download-artifact@v8
-        with:
-          # unpacks all moocore artifacts into dist/
-          pattern: moocore-wheels-*
-          path: dist
-          merge-multiple: true
-
-      - name: Display structure of downloaded files
-        run: ls -R dist
-
-      - uses: pypa/gh-action-pypi-publish@release/v1
-        with:
-          verbose: true
-        # To test: repository-url: https://test.pypi.org/legacy/
-
   upload:
     name: Store wheels
     needs: wheels
