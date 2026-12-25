@@ -14,7 +14,7 @@ on:
       - 'c/*.mk'
       - 'c/**/*.[ch]p?p?'
   push:
-    branches: [main, 'v[0-9]+*' ]
+    branches: [main, test-pages-switcher-v2, 'v[0-9]+*' ]
     tags-ignore: ["**"]
     paths:
       - ".github/workflows/python-docs.yml"
@@ -85,7 +85,7 @@ jobs:
   deploy-docs:
     name: Deploy docs
     needs: build-doc
-    if: (github.event_name == 'push' && github.ref == 'refs/heads/main') || (github.event_name == 'release' && github.event.action == 'published')
+    if: (github.event_name == 'push' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/test-pages-switcher-v2')) || (github.event_name == 'release' && github.event.action == 'published')
     runs-on: ubuntu-latest
     permissions:
       contents: write
