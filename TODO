@@ -1,0 +1,79 @@
+ - [ ] Replace AVL code
+   - https://github.com/ebiggers/avl_tree
+   - https://github.com/greensky00/avltree
+   - https://github.com/willemt/array-avl-tree
+ - [ ] Merge eaf/eaf3d/uc/trunk/README
+ - [ ] Merge eaf/eaf3d/uc/trunk/ command-line improvements
+ - [ ] Merge hypervolume/Makefile README
+ - [ ] Coverage Error Sayin 2024: is this the same as R2 indicator?
+   - Sayın, S.: Measuring the quality of discrete representations of efficient sets in multiple objective mathematical programming. Math. Program. 87(3), 543–560 (2000)
+   - Sayın, S.: A procedure to find discrete representations of the efficient set with specified coverage errors. Oper. Res. 51, 427–436 (2003
+ - [ ] Appendix B of "The Hypervolume Indicator: Computational Problems and Algorithms" has more ND sets types: wave, cliff and hard.
+ - [ ] Document logHYP: T. Friedrich, K. Bringmann, T. Voß, C. Igel. The Logarithmic Hypervolume Indicator. 11th ACM Foundations of Genetic Algorithms (FOGA), pages 81-92, 2009. https://hpi.de/friedrich/publications/all/Document/puma-friedrich/FriedrichBVI11.pdf/a839ddd47688611dcf92512ca010daf3.html?tx_extbibsonomycsl_publicationlist%5Baction%5D=view&tx_extbibsonomycsl_publicationlist%5Bpreview%5D=large&cHash=7cabd8bc9699c0ab3f88886a3f62976f
+ - [ ] Document relation between hypervolume and attainment function.
+ - [ ] R2 indicator: [Reinvestigating the R2 Indicator: Achieving Pareto Compliance by Integration](https://link.springer.com/chapter/10.1007/978-3-031-70085-9_13) [Brockhoff, D., Wagner, T., Trautmann, H.: On the properties of the R2 indicator. In: Proceedings of the 14th Annual Conference on Genetic and Evolutionary
+Computation, pp. 465–472 (2012)]
+ - [ ] archiving: https://github.com/CMA-ES/moarchiving
+ - [ ] Convert code from https://github.com/fieldsend/multiobjective_data_structures
+ - [ ] Take a look at https://github.com/esa/pagmo2/blob/master/src/utils/multi_objective.cpp
+ - [ ] Faster epsilon: https://github.com/mbuzdalov/orthant-search/blob/master/implementations/src/main/java/ru/ifmo/orthant/epsilon/OrthantImplementation.java
+       and https://dl.acm.org/doi/pdf/10.1145/3205455.3205469 and http://www.cmap.polytechnique.fr/~nikolaus.hansen/proceedings/2016/GECCO/proceedings/p613.pdf
+ - Online nondominated filter
+   - [ ] [A Fast Incremental BSP Tree Archive for Non-dominated Points](https://doi.org/10.1007/978-3-319-54157-0_18)
+   - [ ] ND-tree: https://github.com/thibautlust/NDTree-c
+   - [ ] B. Lang, "Space-Partitioned ND-Trees for the Dynamic Nondominance Problem," in IEEE Transactions on Evolutionary Computation, vol. 26, no. 5, pp. 1004-1014, Oct. 2022, doi: 10.1109/TEVC.2022.3145631
+ - [ ] Faster nondominated algorithm (is_nondominated, filter_dominated) for very many points: [Worst-case I/O-efficient Skyline Algorithms](https://www.cse.cuhk.edu.hk/~taoyf/paper/tods12-sky.pdf)
+ - [ ] Faster nondominated sorting:
+    - Jensen improvement: [Fortin et al. 2013](https://dl.acm.org/doi/epdf/10.1145/2463372.2463454)
+      Implemented as sortLogNondominated in [DEAP](https://github.com/DEAP/deap/blob/8a96fd3a75026f7b30e835f595a5199c75634ddf/deap/tools/emo.py#L240)
+    - https://github.com/mbuzdalov/non-dominated-sorting
+    - https://github.com/KernelA/nds-py
+ <https://discourse.julialang.org/t/fast-non-dominated-sorting/24164/20>
+ <https://ctlab.itmo.ru/~mbuzdalov/ec-2018/05-nds.pdf>
+    - Tree partitioning by Gustavson/Syberfeldt
+    - [Merge non-dominated sorting](https://github.com/jMetal/jMetal/blob/main/jmetal-core/src/main/java/org/uma/jmetal/util/ranking/impl/MergeNonDominatedSortRanking.java
+)
+    - Jensen-style divide-and-conquer with small-size subroutines?
+    - [GBOS: Generalized Best Order Sort algorithm for non-dominated sorting](https://doi.org/10.1016/j.swevo.2018.06.003)
+
+ - Merging of Pareto sets:
+  - [ ] [Efficient dominance filtering for unions and Minkowski sums of non-dominated sets, C&OR, 2024](https://doi.org/10.1016/j.cor.2023.106506)
+ - [ ] 3D Nondominated sorting:
+     Y. Nekrich. A fast algorithm for three-dimensional layers of maxima problem. In Algorithms and Data Structures, number 6844 in Lecture Notes in Computer Science, pages 607–618. 2011. [Paper](https://link.springer.com/chapter/10.1007/978-3-642-22300-6_51)
+ - [ ] Epsilon-dominance:
+   - https://github.com/matthewjwoodruff/pareto.py
+ - [ ] Hypervolume approximation
+   - Approximating Klee's Measure Problem and a Lower Bound for Union Volume Estimation: https://arxiv.org/abs/2410.00996
+ - [ ] HSSP (Hypervolume Subset Selection Problem)
+   - https://github.com/rgoomes/hssp
+   - Maximum Volume Subset Selection for Anchored Boxes: https://arxiv.org/abs/1803.00849
+ - [ ] Exactly computing Expected Hypervolume Improvement (EHVI) and qEHVI for any dimension: https://github.com/Ksrma/EHVI-HVI
+ - [ ] Decremental greedy hypervolume subset selection: https://github.com/Ksrma/gHSSD-Tree
+ - [ ] Real-Time Hypervolume Estimation with Monotonically Reducing Error: https://github.com/fieldsend/hypervolume
+ - [ ] Benchmark against: https://github.com/MOEAFramework/MOEAFramework
+ - [ ] Benchmark EAF computation against: https://github.com/optuna/optunahub-registry/blob/main/package/visualization/plot_empirical_attainment_surface/README.md
+ - [ ] Setup https://github.com/koaning/sphinx-marimo
+ - [ ] Crowding distance (NSGA-II):
+       - [pymoo](https://github.com/anyoptimization/pymoo/blob/23110c155aa8f31b5f1b86928227fb3931ba7f00/pymoo/operators/survival/rank_and_crowding/metrics.py#L85)
+       - [patatune](https://github.com/KristupasPr/patatune/blob/1a2ac1c84d3ef4e61847c136e3c08e88c5bbf104/src/patatune/mopso/mopso.py#L340)
+       - [DESDEO](https://github.com/industrial-optimization-group/DESDEO/blob/ff931406744ee778a96485da863f2d8171a41289/desdeo/emo/operators/selection.py#L1478)
+       - [jMetalPy](https://github.com/jMetal/jMetalPy/blob/5c6a505879f257c72ed6f4daf273870415d00f91/src/jmetal/util/density_estimator.py#L42)
+ - [x] Merge hypervolume/trunk README
+ - [x] hv2d contributions
+ - [X] pre-commit for R: https://lorenzwalthert.github.io/precommit/articles/ci.html
+ - [X] create moocore R package
+ - [X] create moocore Python package
+ - [X] Setup github actions
+ - [X] Rewrite regtest.pl in python.
+ - [X] move eaftools/eaf code here.
+ - [x] move hypervolume/trunk code here.
+ - [x] move hypervolume testsuite here.
+ - [x] Faster nondominated algorithm (is_nondominated, filter_dominated) for d>3:
+    - Kung et al.: https://doi.org/10.1145/321906.321910
+    - [Bentley: Multidimensional Divide-and-Conquer](https://dl.acm.org/doi/pdf/10.1145/358841.358850)
+    - [C++ implementation](https://github.com/TLDart/nondLib/blob/main/nondlib.hpp) and [paper about the implementation](https://dl.acm.org/doi/10.1145/3449726.3462737)
+
+
+# Rust
+
+https://github.com/cool-japan/scirs/blob/master/scirs2-optimize/src/multiobjective/hypervolume.rs

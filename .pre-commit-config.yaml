@@ -1,0 +1,86 @@
+ci:
+  # roxygenize produces renv errors. ty needs network access while running,
+  # which is unavailable in pre-commit.ci; it runs in GitHub Actions instead.
+  skip: [roxygenize, ty]
+  autofix_prs: true
+  autofix_commit_msg: |
+        [pre-commit.ci] auto fixes from pre-commit.com hooks
+
+        for more information, see https://pre-commit.ci
+
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      - id: trailing-whitespace
+      - id: check-yaml
+      - id: check-symlinks
+      - id: check-merge-conflict
+        args: [ --assume-in-merge ]
+      - id: check-added-large-files
+        name: check-added-large-files (>200kb)
+        args: ['--maxkb=200']
+        exclude: 'python/tests/test_data/expected_output/.*'
+      - id: check-added-large-files
+        name: check-added-large-files in tests (>999kb)
+        args: ['--maxkb=999']
+        files: 'python/tests/test_data/expected_output/.*'
+      - id: file-contents-sorter
+        files: '\.Rbuildignore$|^bibkeys.txt$|WORDLIST'
+      - id: end-of-file-fixer
+        exclude: '(\.Rd|python/doc/source/reference/.*|test-doctest-.*)'
+
+  - repo: https://github.com/tox-dev/tox-ini-fmt
+    rev: 1.10.2
+    hooks:
+      - id: tox-ini-fmt
+
+  - repo: https://github.com/tox-dev/pyproject-fmt
+    rev: v2.30.6
+    hooks:
+      - id: pyproject-fmt
+        additional_dependencies: ["tox>=4.12.1"]
+
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.17.4
+    hooks:
+      # Run the formatter.
+      - id: ruff-format
+        types_or: [ python, pyi, jupyter ]
+      # Run the linter.
+      - id: ruff
+        args: [ --fix, --exit-non-zero-on-fix ]
+        types_or: [ python, pyi, jupyter ]
+        require_serial: true
+
+  - repo: https://github.com/astral-sh/ty-pre-commit
+    rev: v0.0.99
+    hooks:
+      - id: ty
+        args: [--project=python, --isolated]
+        always_run: false
+
+  - repo: https://github.com/sphinx-contrib/sphinx-lint
+    rev: v1.0.2
+    hooks:
+      - id: sphinx-lint
+
+  - repo: https://github.com/lorenzwalthert/precommit
+    rev: v0.4.3.9034
+    hooks:
+      - id: parsable-R
+      - id: no-browser-statement
+      - id: no-print-statement
+        exclude: '(do\.R)'
+      - id: no-debug-statement
+      - id: deps-in-desc
+        args: [--root=r]
+        files: '^r/R/'
+        exclude: '(do\.R|vignettes/articles/.+\.Rmd)'
+      - id: roxygenize
+        args: [--root=r]
+        files: '^r/(R|man)/'
+        additional_dependencies:
+          - Rdpack
+          - doctest
+          - matrixStats

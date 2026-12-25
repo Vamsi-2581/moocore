@@ -1,0 +1,50 @@
+## Hypervolume
+
+Klee's Measure Problem Made Easy: O(n^{d/3} polylog n) for d >= 3.
+https://ieeexplore.ieee.org/document/6686177
+
+https://github.com/esa/pagmo2/tree/master/src/utils/hv_algos
+https://github.com/esa/pagmo/tree/master/src/util/hv_algorithm
+
+Version 2.0rc2 has some improvements from Andreia to the recursive hypervolume that are still not part of moocore: https://lopez-ibanez.eu/hypervolume#download
+
+## Hypervolume contributions:
+
+https://hpi.de/en/friedrich/research/the-hypervolume-indicator.html
+
+https://github.com/apguerreiro/HVC
+
+https://github.com/adbjesus/mooutils/blob/main/include/mooutils/indicators.hpp
+
+## Generalized hypervolume contribution:
+
+J. Bader and E. Zitzler, “HypE: An algorithm for fast hypervolume-based
+many-objective optimization,” Evol. Comput., vol. 19, no. 1, pp. 45–76,
+Mar. 2011.
+
+## Approximation of the Generalized hypervolume contribution
+
+Jingda Deng and Qingfu Zhang. Approximating hypervolume and hypervolume contributions using polar coordinate. IEEE Transactions on Evolutionary Computation, 23(5):913–918, October 2019. doi:10.1109/tevc.2019.2895108
+
+## Other
+
+a) Issue error if number is infinite or NaN
+   x = strtod(str, &endp);
+   if(!isnormal(x)) error("x is infinite or NaN");
+
+b) check overflow/underflow: strtod() returns plus or minus HUGE_VAL
+   (HUGE_VALF, HUGE_VALL) is returned (according to the sign of the
+   value), and ERANGE is stored in errno.  If the correct value would
+   cause underflow, zero is returned and ERANGE is stored in errno.
+
+   errno = 0;
+   x = strtod(str, &endp);
+   if(errno != 0) { error("Overflow/underflow");
+
+6) Sort array in memory by 3rd (or 2nd) dimension, depending on
+   special case used. This may (or may not) improve performance
+   significantly for large sets, by speeding up the special case.
+
+7) verify the handling of repeated coordinate values and of dominated
+   points, to avoid performing more math operations than actually
+   required in these cases.
